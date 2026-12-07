@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FixKart – Buy • Repair • Rely</title>
+  <meta name="description" content="FixKart: electronics shopping and doorstep repair service in one platform.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%232447f5%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-size=%2726%27 font-family=%27Arial%27 font-weight=%27bold%27 fill=%27white%27 text-anchor=%27middle%27%3EFK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-in">
+        <div>
+          <span class="eyebrow">⚡ Electronics + Doorstep Repair</span>
+          <h1>Buy new. <span class="hl">Repair old.</span><br><span class="hl2">Rely</span> on FixKart.</h1>
+          <p class="lead">Shop TVs, appliances, laptops and mobiles — or book a repair for what you already own. We pick it up, show you the estimate, and repair only after you approve.</p>
+          <p class="ta-line">புதிய electronics வாங்கலாம் · பழுதானதை வீட்டிலிருந்தே repair செய்யலாம்.</p>
+          <div class="hero-cta">
+            <a href="repair.html" class="btn btn-accent btn-lg">🛠️ Book a Repair</a>
+            <a href="shop.html" class="btn btn-ghost btn-lg">Shop Electronics →</a>
+          </div>
+          <div class="hero-stats">
+            <div><b id="statProducts">–</b><span>Products in stock</span></div>
+            <div><b>12-step</b><span>Live repair tracking</span></div>
+            <div><b>OTP</b><span>Safe handover</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hv-card hv-track">
+            <div class="hv-top"><div><small class="muted">Repair Job</small><br><b>FK-RJ-2001 · Washing Machine</b></div><span class="badge b-amber">Live</span></div>
+            <div class="progress" style="margin-bottom:12px"><i style="width:58%"></i></div>
+            <div class="hv-step"><i>✓</i>Picked up from home</div>
+            <div class="hv-step"><i>✓</i>Inspected by technician</div>
+            <div class="hv-step now"><i>3</i>Estimate sent – ₹1,899 · Approve?</div>
+            <div class="hv-step todo"><i>4</i>Repair & quality test</div>
+            <div class="hv-step todo"><i>5</i>Delivered with OTP</div>
+          </div>
+          <div class="hv-card hv-mini hv-a"><span class="ic" style="background:var(--ok-soft)">🔐</span><div><b>Handover OTP 4821</b><small>Share only with partner</small></div></div>
+          <div class="hv-card hv-mini hv-b"><span class="ic" style="background:var(--accent-soft)">📸</span><div><b>Condition photos</b><small>Recorded at pickup</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div><h2>Shop by category</h2><p class="muted">பொருட்களின் வகைகள்</p></div><a class="link" href="shop.html">View all →</a></div>
+        <div class="cat-grid" id="cats"></div>
+      </div>
+    </section>
+
+    <!-- HOW REPAIR WORKS -->
+    <section class="section" id="how" style="background:#fff;border-block:1px solid var(--line)">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">How repair works</span><h2>From your doorstep and back — fully tracked</h2><p class="muted">Repair பதிவு முதல் delivery வரை ஒவ்வொரு படியும் உங்கள் கண்முன்.</p></div>
+          <a href="repair.html" class="btn">Book now</a></div>
+        <div class="how">
+          <div class="how-step"><div class="ic">📝</div><h3>Book online</h3><p>Pick category, brand, model, describe the problem and choose a pickup slot.</p></div>
+          <div class="how-step"><div class="ic">🚚</div><h3>We pick it up</h3><p>Our partner collects the product and records its condition with photos.</p></div>
+          <div class="how-step"><div class="ic">🔍</div><h3>Approve the estimate</h3><p>Technician inspects and sends parts + labour cost. Repair starts only after you approve.</p></div>
+          <div class="how-step"><div class="ic">✅</div><h3>Tested & returned</h3><p>Quality-tested, delivered home and handed over with an OTP.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div><h2>Featured products</h2><p class="muted">Best picks with warranty and easy returns</p></div><a class="link" href="shop.html">Shop all →</a></div>
+        <div class="pgrid" id="featured"></div>
+      </div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="section-sm" id="policies">
+      <div class="container">
+        <div class="section-head"><div><h2>Why customers trust FixKart</h2><p class="muted">பாதுகாப்பு மற்றும் நம்பிக்கை</p></div></div>
+        <div class="grid grid-3">
+          <div class="feature"><span class="ic">💬</span><div><h3>Approve before repair</h3><p>No surprise bills. Inspection fee of ₹199 applies only if you reject the estimate.</p></div></div>
+          <div class="feature"><span class="ic">📸</span><div><h3>Photo-recorded pickup</h3><p>Product condition is captured at pickup so nothing is disputed later.</p></div></div>
+          <div class="feature"><span class="ic">🔐</span><div><h3>OTP handover</h3><p>Your product is returned only after you share the OTP with the partner.</p></div></div>
+          <div class="feature"><span class="ic">🛡️</span><div><h3>Data privacy</h3><p>For laptops & mobiles we never access or reset your data without permission.</p></div></div>
+          <div class="feature"><span class="ic">🧾</span><div><h3>Clear invoices</h3><p>Every replaced part and labour charge is listed on your invoice.</p></div></div>
+          <div class="feature"><span class="ic">♻️</span><div><h3>Warranty & returns</h3><p>Manufacturer warranty on products, 90-day service warranty on repairs.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div><h2 style="margin:0 0 6px">Something not working at home?</h2><p>Book a pickup in under 2 minutes. Now serving pincodes ${PIN} in our pilot city.</p></div>
+          <div class="row"><a href="repair.html" class="btn btn-white btn-lg">Book a Repair</a><a href="track.html" class="btn btn-outline btn-lg" style="--b:#fff">Track a job</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+</body>
+</html>
