@@ -189,10 +189,27 @@ details.dd summary::-webkit-details-marker{display:none}
 @keyframes float{50%{transform:translateY(-10px)}}
 
 /* ---------- Category + product ---------- */
-.cat-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:12px}
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .cat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:.18s}
 .cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cfd6f5}
-.cat-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;background:linear-gradient(135deg,var(--g1),var(--g2))}
+.cat-ic{width:96px;height:96px;border-radius:20px;display:grid;place-items:center;font-size:1.6rem;padding:8px;background:linear-gradient(135deg,var(--g1),var(--g2))}
+
+/* Product pictures (category images) */
+.cimg{width:100%;height:100%;object-fit:contain;display:block}
+.pimg>span:has(.cimg){width:72%;height:80%;display:grid;place-items:center}
+.thumb .cimg{padding:3px}
+.opt span i{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;padding:6px;background:linear-gradient(135deg,var(--g1),var(--g2))}
+
+/* Brands we repair */
+.brand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.brand-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.brand-top{display:flex;align-items:center;gap:14px}
+.brand-top b{display:block;font-size:1.02rem}
+.brand-top small{color:var(--muted);font-size:.8rem}
+.brand-img{width:72px;height:72px;flex-shrink:0;border-radius:16px;padding:6px;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2))}
+.brand-list{display:flex;flex-wrap:wrap;gap:6px}
+.brand-list span{padding:5px 11px;border:1px solid var(--line);border-radius:99px;font-size:.8rem;font-weight:600;background:#f8fafc}
+.brand-card .link{margin-top:auto;font-size:.88rem}
 .cat-card b{font-size:.82rem;line-height:1.2}
 .cat-card small{font-size:.72rem;color:var(--muted)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
@@ -408,14 +425,14 @@ details.dd summary::-webkit-details-marker{display:none}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1100px){
-  .cat-grid{grid-template-columns:repeat(5,1fr)}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
   .nav-search{display:none}
 }
 @media (max-width:960px){
   .hero-in,.pd,.two-col,.two-col.track-cols,.shop-layout,.auth-wrap{grid-template-columns:1fr}
   .hero-visual{min-height:380px}
   .how{grid-template-columns:repeat(2,1fr)}
-  .grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3,.grid-4,.brand-grid{grid-template-columns:repeat(2,1fr)}
   .footer .cols{grid-template-columns:1fr 1fr}
   .filters,.sticky{position:static}
   .auth-side{padding:36px}
@@ -428,7 +445,8 @@ details.dd summary::-webkit-details-marker{display:none}
   .nav-links.open{display:flex}
 }
 @media (max-width:620px){
-  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .brand-grid{grid-template-columns:1fr}
   .grid-2,.grid-3,.grid-4,.how,.form-grid,.pd-meta{grid-template-columns:1fr}
   .footer .cols{grid-template-columns:1fr}
   .topbar .hide-sm{display:none}

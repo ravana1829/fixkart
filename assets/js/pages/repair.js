@@ -15,9 +15,9 @@
     <div class="stack">
       <div class="card card-pad">
         <h3>1. What needs repair?</h3><p class="muted">Product category தேர்வு செய்யவும்</p>
-        <div class="opt-grid">${FK.CATEGORIES.map(c => `<label class="opt"><input type="radio" name="category" value="${c.id}" ${preCat === c.id ? 'checked' : ''}><span><i>${c.icon}</i>${c.name}</span></label>`).join('')}</div>
+        <div class="opt-grid">${FK.CATEGORIES.map(c => `<label class="opt"><input type="radio" name="category" value="${c.id}" ${preCat === c.id ? 'checked' : ''}><span><i style="${FK.grad(c.id)}">${FK.img(c.id)}</i>${c.name}</span></label>`).join('')}</div>
         <div class="form-grid mt">
-          <div class="field"><label>Brand</label><input name="brand" placeholder="e.g. Preethi, Butterfly, Prestige" required></div>
+          <div class="field"><label>Brand</label><input name="brand" list="brandList" autocomplete="off" placeholder="Choose or type the brand" required><datalist id="brandList"></datalist></div>
           <div class="field"><label>Model (optional)</label><input name="model" placeholder="Model number on the sticker"></div>
         </div>
         <div class="field"><label>Common issues</label><div class="chips">${FK.ISSUES.map(i => `<label class="chip"><input type="checkbox" name="issues" value="${i}"><span>${i}</span></label>`).join('')}</div></div>
@@ -63,6 +63,10 @@
   function updateSummary() {
     const cat = form.category.value;
     const c = cat ? FK.cat(cat) : null;
+    if (FK.$('#brandList').dataset.cat !== cat) {
+      FK.$('#brandList').dataset.cat = cat;
+      FK.$('#brandList').innerHTML = (c ? c.brands : []).map(b => `<option value="${FK.esc(b)}">`).join('');
+    }
     FK.$('#sumBox').innerHTML = c ? `<div class="row">${FK.thumb(cat)}<div><b>${c.name}</b><br><small>${FK.esc(form.brand.value || 'Brand')} ${FK.esc(form.model.value)}</small></div></div>
       <p class="mt"><small>📅 ${FK.esc(form.date.value)} · ${FK.esc(form.slot.value)}</small></p>` : 'Choose a category to continue.';
   }

@@ -15,7 +15,7 @@
       <div class="card">
         <div class="card-head"><h3>${items.length} item${items.length > 1 ? 's' : ''} in cart</h3><button class="btn btn-ghost btn-sm" id="clearCart">Clear cart</button></div>
         ${items.map(l => `<div class="cart-item">
-          <a href="product.html?id=${l.p.id}" class="pimg" style="${FK.grad(l.p.cat)}"><span>${FK.cat(l.p.cat).icon}</span></a>
+          <a href="product.html?id=${l.p.id}" class="pimg" style="${FK.grad(l.p.cat)}"><span>${FK.img(l.p.cat)}</span></a>
           <div><a href="product.html?id=${l.p.id}"><b>${FK.esc(l.p.name)}</b></a><br>
             <small class="muted">${FK.esc(l.p.brand)} · Warranty: ${FK.esc(l.p.warranty)}</small><br>
             ${l.p.stock < l.qty ? `<small class="err">Only ${l.p.stock} in stock now</small>` : `<small class="muted">${FK.money(l.p.price)} each</small>`}</div>

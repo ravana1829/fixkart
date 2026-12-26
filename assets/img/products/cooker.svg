@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <title>Pressure Cooker</title>
+  <ellipse cx="92" cy="180" rx="64" ry="8" fill="#000" opacity=".18"/>
+  <!-- steam -->
+  <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85">
+    <path d="M92 26c-8-8 8-12 0-20"/><path d="M104 30c-6-6 6-10 0-16"/>
+  </g>
+  <!-- body -->
+  <path d="M34 82h116v78c0 12-10 18-58 18s-58-6-58-18z" fill="#d1d5db" stroke="#1f2937" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M46 92v66" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+  <path d="M34 106h116" stroke="#9ca3af" stroke-width="3"/>
+  <!-- lid -->
+  <path d="M30 82c0-14 28-22 62-22s62 8 62 22z" fill="#e5e7eb" stroke="#1f2937" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="26" y="78" width="132" height="10" rx="5" fill="#9ca3af" stroke="#1f2937" stroke-width="3.5"/>
+  <!-- whistle -->
+  <rect x="86" y="44" width="12" height="18" rx="3" fill="#374151" stroke="#1f2937" stroke-width="3"/>
+  <circle cx="92" cy="40" r="7" fill="#111827" stroke="#1f2937" stroke-width="3"/>
+  <!-- handles -->
+  <path d="M150 74l42-6v14l-42 8z" fill="#111827" stroke="#1f2937" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M154 96l38-4v12l-38 4z" fill="#111827" stroke="#1f2937" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M34 120c-12 0-18 4-18 10s6 10 18 10" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
+</svg>

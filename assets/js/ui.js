@@ -140,12 +140,14 @@
   FK.repairBadge = job => job.rejected && job.status !== 'Delivered' ? FK.badge('Estimate Rejected') + ' ' + FK.badge(job.status) : FK.badge(job.status);
   FK.stars = r => '★'.repeat(Math.round(r)) + '☆'.repeat(5 - Math.round(r));
   FK.grad = cat => { const c = FK.cat(cat); return `--g1:${c.color[0]};--g2:${c.color[1]}`; };
-  FK.thumb = cat => `<span class="thumb" style="${FK.grad(cat)}">${FK.cat(cat).icon}</span>`;
+  /* Product picture for a category (falls back to the emoji if no image) */
+  FK.img = cat => { const c = FK.cat(cat); return c.img ? `<img class="cimg" src="${c.img}" alt="${FK.esc(c.name)}" loading="lazy">` : c.icon; };
+  FK.thumb = cat => `<span class="thumb" style="${FK.grad(cat)}">${FK.img(cat)}</span>`;
   FK.productCard = function (p) {
     const c = FK.cat(p.cat);
     const off = Math.round((1 - p.price / p.mrp) * 100);
     return `<article class="pcard">
-      <a href="product.html?id=${p.id}" class="pimg" style="${FK.grad(p.cat)}"><span>${c.icon}</span>
+      <a href="product.html?id=${p.id}" class="pimg" style="${FK.grad(p.cat)}"><span>${FK.img(p.cat)}</span>
         ${off > 0 ? `<em class="off">${off}% off</em>` : ''}${p.stock <= 0 ? '<em class="oos">Out of stock</em>' : ''}</a>
       <div class="pbody">
         <small class="muted">${FK.esc(p.brand)} · ${c.name}</small>

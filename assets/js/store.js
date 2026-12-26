@@ -43,13 +43,23 @@
   };
   FK.ORDER_STATUSES = ['Placed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered'];
 
+  /* img: picture shown everywhere for that product. To use your own shop photo,
+     put it in assets/img/products/ and change the file name here (e.g. 'mixer.jpg').
+     brands: top brands in Tamil Nadu that we service (shown on home page + repair form). */
+  const IMG = 'assets/img/products/';
   FK.CATEGORIES = [
-    { id: 'mixer', name: 'Mixer', ta: 'மிக்ஸி', icon: '🥤', color: ['#fb7185', '#f43f5e'] },
-    { id: 'mixergrinder', name: 'Mixer Grinder', ta: 'மிக்ஸர் கிரைண்டர்', icon: '🌀', color: ['#a78bfa', '#ec4899'] },
-    { id: 'grinder', name: 'Wet Grinder', ta: 'கிரைண்டர்', icon: '⚙️', color: ['#fbbf24', '#f97316'] },
-    { id: 'induction', name: 'Electric Induction Stove', ta: 'இண்டக்ஷன் அடுப்பு', icon: '⚡', color: ['#5b6cff', '#8b5cf6'] },
-    { id: 'gasstove', name: 'Gas Stove', ta: 'கேஸ் அடுப்பு', icon: '🔥', color: ['#f97316', '#dc2626'] },
-    { id: 'cooker', name: 'Pressure Cooker', ta: 'பிரஷர் குக்கர்', icon: '🍲', color: ['#34d399', '#059669'] }
+    { id: 'mixer', name: 'Mixer', ta: 'மிக்ஸி', icon: '🥤', img: IMG + 'mixer.svg', color: ['#fecdd3', '#fb7185'],
+      brands: ['Preethi', 'Butterfly', 'Prestige', 'Bajaj', 'Philips', 'Sujata', 'Panasonic', 'Usha', 'Maharaja Whiteline', 'Pigeon'] },
+    { id: 'mixergrinder', name: 'Mixer Grinder', ta: 'மிக்ஸர் கிரைண்டர்', icon: '🌀', img: IMG + 'mixergrinder.svg', color: ['#ddd6fe', '#a78bfa'],
+      brands: ['Preethi', 'Butterfly', 'Sujata', 'Bajaj', 'Philips', 'Prestige', 'Vidiem', 'Panasonic', 'Havells', 'Crompton'] },
+    { id: 'grinder', name: 'Wet Grinder', ta: 'கிரைண்டர்', icon: '⚙️', img: IMG + 'grinder.svg', color: ['#fde68a', '#fbbf24'],
+      brands: ['Elgi Ultra', 'Butterfly', 'Prestige', 'Preethi', 'Sowbaghya', 'Premier', 'Santha', 'Amirthaa', 'Pigeon', 'Vidiem'] },
+    { id: 'induction', name: 'Electric Induction Stove', ta: 'இண்டக்ஷன் அடுப்பு', icon: '⚡', img: IMG + 'induction.svg', color: ['#c7d2fe', '#818cf8'],
+      brands: ['Prestige', 'Philips', 'Pigeon', 'Bajaj', 'Butterfly', 'Havells', 'Usha', 'Preethi', 'Inalsa', 'Wonderchef'] },
+    { id: 'gasstove', name: 'Gas Stove', ta: 'கேஸ் அடுப்பு', icon: '🔥', img: IMG + 'gasstove.svg', color: ['#fed7aa', '#fb923c'],
+      brands: ['Prestige', 'Butterfly', 'Sunflame', 'Pigeon', 'Preethi', 'Elica', 'Glen', 'Hindware', 'Faber', 'Surya Flame'] },
+    { id: 'cooker', name: 'Pressure Cooker', ta: 'பிரஷர் குக்கர்', icon: '🍲', img: IMG + 'cooker.svg', color: ['#a7f3d0', '#34d399'],
+      brands: ['Prestige', 'Hawkins', 'Butterfly', 'Pigeon', 'Preethi', 'Vinod', 'Wonderchef', 'Milton', 'Cello', 'Meyer'] }
   ];
   FK.TIME_SLOTS = ['9 AM – 12 PM', '12 PM – 3 PM', '3 PM – 6 PM', '6 PM – 8 PM'];
   FK.ISSUES = ['Not powering on', 'Motor not running', 'Strange noise', 'Burning smell', 'Overheating', 'Blade / jar problem',
@@ -271,7 +281,7 @@
 
   /* ---------- Catalogue ---------- */
   FK.product = id => FK.db().products.find(p => p.id === id) || null;
-  FK.cat = id => FK.CATEGORIES.find(c => c.id === id) || { id, name: id, ta: '', icon: '🔌', color: ['#94a3b8', '#475569'] };
+  FK.cat = id => FK.CATEGORIES.find(c => c.id === id) || { id, name: id, ta: '', icon: '🔌', img: '', brands: [], color: ['#94a3b8', '#475569'] };
 
   /* ---------- Cart ---------- */
   FK.getCart = function () { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; } };

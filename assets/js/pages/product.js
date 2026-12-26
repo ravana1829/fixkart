@@ -18,7 +18,7 @@
     main.innerHTML = `
       <div class="crumbs"><a href="index.html">Home</a> / <a href="shop.html?cat=${p.cat}">${c.name}</a> / ${FK.esc(p.name)}</div>
       <div class="pd mt">
-        <div class="pimg" style="${FK.grad(p.cat)}"><span>${c.icon}</span>${off > 0 ? `<em class="off">${off}% off</em>` : ''}</div>
+        <div class="pimg" style="${FK.grad(p.cat)}"><span>${FK.img(p.cat)}</span>${off > 0 ? `<em class="off">${off}% off</em>` : ''}</div>
         <div>
           <small class="muted">${FK.esc(p.brand)} · ${c.name} · ${c.ta}</small>
           <h1 style="font-size:clamp(1.5rem,3vw,2.1rem)">${FK.esc(p.name)}</h1>

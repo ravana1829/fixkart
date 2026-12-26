@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <title>Wet Grinder</title>
+  <ellipse cx="100" cy="182" rx="76" ry="8" fill="#000" opacity=".18"/>
+  <!-- base / motor body -->
+  <path d="M34 132h132l-10 46H44z" fill="#f8fafc" stroke="#1f2937" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="72" cy="155" r="9" fill="#f97316" stroke="#1f2937" stroke-width="3.5"/>
+  <rect x="96" y="150" width="44" height="10" rx="5" fill="#cbd5e1" stroke="#1f2937" stroke-width="3"/>
+  <!-- steel drum -->
+  <path d="M40 78h120v50c0 6-26 10-60 10s-60-4-60-10z" fill="#cbd5e1" stroke="#1f2937" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M54 86v40" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+  <ellipse cx="100" cy="78" rx="60" ry="14" fill="#e2e8f0" stroke="#1f2937" stroke-width="4"/>
+  <!-- batter + stones -->
+  <ellipse cx="100" cy="80" rx="48" ry="9" fill="#fef3c7"/>
+  <rect x="62" y="56" width="26" height="26" rx="9" fill="#9ca3af" stroke="#1f2937" stroke-width="3.5"/>
+  <rect x="112" y="56" width="26" height="26" rx="9" fill="#9ca3af" stroke="#1f2937" stroke-width="3.5"/>
+  <path d="M74 44h52v14H74z" fill="#475569" stroke="#1f2937" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M100 30v14" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="100" cy="28" r="6" fill="#fbbf24" stroke="#1f2937" stroke-width="3"/>
+</svg>
