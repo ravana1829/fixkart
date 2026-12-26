@@ -17,7 +17,7 @@
         <h3>1. What needs repair?</h3><p class="muted">Product category தேர்வு செய்யவும்</p>
         <div class="opt-grid">${FK.CATEGORIES.map(c => `<label class="opt"><input type="radio" name="category" value="${c.id}" ${preCat === c.id ? 'checked' : ''}><span><i>${c.icon}</i>${c.name}</span></label>`).join('')}</div>
         <div class="form-grid mt">
-          <div class="field"><label>Brand</label><input name="brand" placeholder="e.g. AquaWave" required></div>
+          <div class="field"><label>Brand</label><input name="brand" placeholder="e.g. Preethi, Butterfly, Prestige" required></div>
           <div class="field"><label>Model (optional)</label><input name="model" placeholder="Model number on the sticker"></div>
         </div>
         <div class="field"><label>Common issues</label><div class="chips">${FK.ISSUES.map(i => `<label class="chip"><input type="checkbox" name="issues" value="${i}"><span>${i}</span></label>`).join('')}</div></div>
@@ -54,7 +54,6 @@
       <div class="sum-row"><span>Parts & labour</span><b>After inspection</b></div>
       <p><small class="muted">* Inspection fee is waived if you approve the estimate. If you reject it, only ${FK.money(f.inspection)} is charged and your product is returned unrepaired.</small></p>
       <label class="check"><input type="checkbox" name="agree"> I understand repair starts only after I approve the estimate, and agree to the inspection-fee policy.</label>
-      <label class="check hide" id="dataWrap"><input type="checkbox" name="dataConsent"> I have backed up my data. FixKart will not access or reset my data without asking me first.</label>
       <p class="err" id="rErr"></p>
       <button class="btn btn-accent btn-block btn-lg" type="submit">Confirm booking</button>
       <p class="mt center"><small class="muted">No payment needed now.</small></p>
@@ -64,7 +63,6 @@
   function updateSummary() {
     const cat = form.category.value;
     const c = cat ? FK.cat(cat) : null;
-    FK.$('#dataWrap').classList.toggle('hide', !['laptop', 'mobile'].includes(cat));
     FK.$('#sumBox').innerHTML = c ? `<div class="row">${FK.thumb(cat)}<div><b>${c.name}</b><br><small>${FK.esc(form.brand.value || 'Brand')} ${FK.esc(form.model.value)}</small></div></div>
       <p class="mt"><small>📅 ${FK.esc(form.date.value)} · ${FK.esc(form.slot.value)}</small></p>` : 'Choose a category to continue.';
   }
@@ -99,12 +97,10 @@
     if (!/^[6-9]\d{9}$/.test(v.phone)) return (err.textContent = 'Enter a valid 10-digit mobile number.');
     if (!v.date || v.date < today) return (err.textContent = 'Choose today or a future date.');
     if (!form.agree.checked) return (err.textContent = 'Please accept the estimate & inspection-fee policy.');
-    const needsData = ['laptop', 'mobile'].includes(v.category);
-    if (needsData && !form.dataConsent.checked) return (err.textContent = 'Please confirm the data-privacy note for laptops/mobiles.');
 
     const id = FK.nextId('repair');
     const job = Object.assign(v, {
-      id, customerId: u.id, photos, mode: 'pickup', dataConsent: needsData ? true : undefined,
+      id, customerId: u.id, photos, mode: 'pickup',
       status: 'Booking Confirmed', pickupPartnerId: null, technicianId: null, deliveryPartnerId: null,
       condition: '', conditionPhoto: '', estimate: null, rejected: false, payment: null, work: null, qc: null, otp: null,
       history: [{ status: 'Booking Confirmed', at: Date.now(), note: 'Booked online', by: u.name }],

@@ -44,18 +44,16 @@
   FK.ORDER_STATUSES = ['Placed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered'];
 
   FK.CATEGORIES = [
-    { id: 'tv', name: 'Televisions', ta: 'டிவி', icon: '📺', color: ['#5b6cff', '#8b5cf6'] },
-    { id: 'washing', name: 'Washing Machines', ta: 'வாஷிங் மெஷின்', icon: '🧺', color: ['#22c1c3', '#3b82f6'] },
-    { id: 'fridge', name: 'Refrigerators', ta: 'ஃப்ரிட்ஜ்', icon: '🧊', color: ['#38bdf8', '#6366f1'] },
-    { id: 'ac', name: 'Air Conditioners', ta: 'ஏசி', icon: '❄️', color: ['#67e8f9', '#0ea5e9'] },
-    { id: 'grinder', name: 'Wet Grinders', ta: 'கிரைண்டர்', icon: '⚙️', color: ['#fbbf24', '#f97316'] },
-    { id: 'mixer', name: 'Mixer Grinders', ta: 'மிக்ஸி', icon: '🥤', color: ['#fb7185', '#f43f5e'] },
-    { id: 'laptop', name: 'Laptops', ta: 'லேப்டாப்', icon: '💻', color: ['#64748b', '#1e293b'] },
-    { id: 'mobile', name: 'Mobiles', ta: 'மொபைல்', icon: '📱', color: ['#a78bfa', '#ec4899'] },
-    { id: 'accessories', name: 'Accessories', ta: 'உபகரணங்கள்', icon: '🎧', color: ['#34d399', '#059669'] }
+    { id: 'mixer', name: 'Mixer', ta: 'மிக்ஸி', icon: '🥤', color: ['#fb7185', '#f43f5e'] },
+    { id: 'mixergrinder', name: 'Mixer Grinder', ta: 'மிக்ஸர் கிரைண்டர்', icon: '🌀', color: ['#a78bfa', '#ec4899'] },
+    { id: 'grinder', name: 'Wet Grinder', ta: 'கிரைண்டர்', icon: '⚙️', color: ['#fbbf24', '#f97316'] },
+    { id: 'induction', name: 'Electric Induction Stove', ta: 'இண்டக்ஷன் அடுப்பு', icon: '⚡', color: ['#5b6cff', '#8b5cf6'] },
+    { id: 'gasstove', name: 'Gas Stove', ta: 'கேஸ் அடுப்பு', icon: '🔥', color: ['#f97316', '#dc2626'] },
+    { id: 'cooker', name: 'Pressure Cooker', ta: 'பிரஷர் குக்கர்', icon: '🍲', color: ['#34d399', '#059669'] }
   ];
   FK.TIME_SLOTS = ['9 AM – 12 PM', '12 PM – 3 PM', '3 PM – 6 PM', '6 PM – 8 PM'];
-  FK.ISSUES = ['Not powering on', 'Strange noise', 'Display problem', 'Water leakage', 'Not cooling', 'Battery / charging', 'Broken part', 'Overheating', 'Other'];
+  FK.ISSUES = ['Not powering on', 'Motor not running', 'Strange noise', 'Burning smell', 'Overheating', 'Blade / jar problem',
+    'Buttons / display not working', 'Gas leakage smell', 'Low or uneven flame', 'Whistle / gasket problem', 'Broken part', 'Other'];
 
   /* ---------- Seed data ---------- */
   function seed() {
@@ -63,8 +61,8 @@
     const H = 36e5, D = 864e5;
     const users = [
       { id: 'U1', name: 'FixKart Admin', email: 'admin@fixkart.in', password: 'admin123', role: 'admin', phone: '9000000001' },
-      { id: 'U2', name: 'Ravi Kumar', email: 'tech@fixkart.in', password: 'tech123', role: 'technician', phone: '9000000002', skill: 'Appliances' },
-      { id: 'U3', name: 'Priya S', email: 'tech2@fixkart.in', password: 'tech123', role: 'technician', phone: '9000000003', skill: 'Laptops & Mobiles' },
+      { id: 'U2', name: 'Ravi Kumar', email: 'tech@fixkart.in', password: 'tech123', role: 'technician', phone: '9000000002', skill: 'Mixer, Grinder & Cooker' },
+      { id: 'U3', name: 'Priya S', email: 'tech2@fixkart.in', password: 'tech123', role: 'technician', phone: '9000000003', skill: 'Induction & Gas Stove' },
       { id: 'U4', name: 'Arun M', email: 'delivery@fixkart.in', password: 'del123', role: 'delivery', phone: '9000000004' },
       { id: 'U5', name: 'Karthik V', email: 'delivery2@fixkart.in', password: 'del123', role: 'delivery', phone: '9000000005' },
       { id: 'U6', name: 'Meena R', email: 'customer@fixkart.in', password: 'cust123', role: 'customer', phone: '9876543210',
@@ -73,66 +71,44 @@
     const P = (id, name, cat, brand, price, mrp, stock, rating, warranty, returnDays, specs, desc, featured) =>
       ({ id, name, cat, brand, price, mrp, stock, rating, warranty, returnDays, specs, desc, featured: !!featured });
     const products = [
-      P('P101', 'Voltra 43" 4K Ultra HD Smart LED TV', 'tv', 'Voltra', 27999, 34990, 12, 4.4, '1 year + 1 year on panel', 7,
-        { 'Screen size': '43 inch', Resolution: '3840 × 2160 (4K)', 'Smart OS': 'Android TV', Sound: '24 W Dolby Audio', Ports: '3 HDMI, 2 USB' },
-        'Crisp 4K picture, built-in apps and voice remote. Free wall-mount installation in Chennai.', true),
-      P('P102', 'Voltra 32" HD Ready Smart TV', 'tv', 'Voltra', 13499, 17990, 20, 4.2, '1 year', 7,
-        { 'Screen size': '32 inch', Resolution: '1366 × 768', 'Smart OS': 'Android TV', Sound: '20 W' },
-        'Compact smart TV for bedrooms and small halls.'),
-      P('P103', 'Lumina 55" QLED 4K Google TV', 'tv', 'Lumina', 46990, 59990, 6, 4.6, '2 years', 7,
-        { 'Screen size': '55 inch', Panel: 'QLED', 'Refresh rate': '60 Hz', Sound: '30 W' },
-        'Vivid QLED colours with Google TV and hands-free voice control.', true),
-      P('P201', 'AquaWave 7 kg Front Load Washing Machine', 'washing', 'AquaWave', 28490, 36500, 8, 4.5, '2 years, 10 years on motor', 10,
-        { Capacity: '7 kg', Type: 'Front load, fully automatic', 'Spin speed': '1200 RPM', 'Energy rating': '5 star' },
-        'In-built heater, 15 wash programs, inverter motor for silent operation.', true),
-      P('P202', 'AquaWave 8 kg Semi Automatic Top Load', 'washing', 'AquaWave', 12990, 15990, 14, 4.1, '2 years', 10,
-        { Capacity: '8 kg', Type: 'Semi automatic', 'Wash programs': '3' }, 'Budget friendly twin-tub with powerful wash.'),
-      P('P301', 'FrostLine 253 L Double Door Refrigerator', 'fridge', 'FrostLine', 25990, 31990, 9, 4.3, '1 year, 10 years compressor', 10,
-        { Capacity: '253 L', Type: 'Frost free, double door', 'Energy rating': '3 star', Compressor: 'Inverter' },
-        'Convertible freezer, stabiliser-free operation, toughened glass shelves.', true),
-      P('P302', 'FrostLine 190 L Single Door Refrigerator', 'fridge', 'FrostLine', 14490, 17990, 3, 4.0, '1 year, 10 years compressor', 10,
-        { Capacity: '190 L', Type: 'Direct cool', 'Energy rating': '4 star' }, 'Perfect for small families. Base drawer for vegetables.'),
-      P('P401', 'CoolBreeze 1.5 Ton 5 Star Inverter Split AC', 'ac', 'CoolBreeze', 38990, 52990, 7, 4.5, '1 year, 10 years compressor', 7,
-        { Capacity: '1.5 Ton', Type: 'Split inverter', 'Energy rating': '5 star', Condenser: '100% copper' },
-        'Fast cooling even at 52°C. Free standard installation.', true),
-      P('P402', 'CoolBreeze 1 Ton 3 Star Split AC', 'ac', 'CoolBreeze', 29490, 39990, 5, 4.2, '1 year', 7,
-        { Capacity: '1 Ton', Type: 'Split', 'Energy rating': '3 star' }, 'Ideal for rooms up to 110 sq ft.'),
-      P('P501', 'Annapoorna 2 L Table Top Wet Grinder', 'grinder', 'Annapoorna', 6490, 7990, 18, 4.4, '2 years, 5 years motor', 10,
+      P('P101', 'Spinex 500 W Mixer (2 Jars)', 'mixer', 'Spinex', 2199, 3199, 25, 4.2, '2 years', 10,
+        { Power: '500 W', Jars: '2 stainless steel', Speed: '3 + pulse' }, 'Compact mixer for daily chutney and small grinding.', true),
+      P('P102', 'Spinex 600 W Mixer (3 Jars)', 'mixer', 'Spinex', 2699, 3799, 15, 4.1, '2 years', 10,
+        { Power: '600 W', Jars: '3 stainless steel' }, 'Everyday mixer with chutney, dry and wet jars.'),
+      P('P201', 'Spinex 750 W Mixer Grinder (3 Jars)', 'mixergrinder', 'Spinex', 3299, 4999, 30, 4.3, '2 years, 5 years motor', 10,
+        { Power: '750 W', Jars: '3 stainless steel', Speed: '3 + pulse' }, 'Heavy-duty motor for chutneys and masala.', true),
+      P('P202', 'Spinex 1000 W Mixer Grinder (4 Jars)', 'mixergrinder', 'Spinex', 4599, 6499, 10, 4.4, '2 years, 5 years motor', 10,
+        { Power: '1000 W', Jars: '4 stainless steel' }, 'Extra power for large families and hard spices.'),
+      P('P301', 'Annapoorna 2 L Table Top Wet Grinder', 'grinder', 'Annapoorna', 6490, 7990, 18, 4.4, '2 years, 5 years motor', 10,
         { Capacity: '2 L', Motor: '150 W', Drum: 'Stainless steel', Extras: 'Atta kneader, coconut scraper' },
         'Soft idli-dosa batter every time. Tilting drum for easy cleaning.', true),
-      P('P502', 'Annapoorna 3 L Tilting Wet Grinder', 'grinder', 'Annapoorna', 8990, 10990, 4, 4.3, '2 years', 10,
+      P('P302', 'Annapoorna 3 L Tilting Wet Grinder', 'grinder', 'Annapoorna', 8990, 10990, 4, 4.3, '2 years', 10,
         { Capacity: '3 L', Motor: '200 W' }, 'Larger drum for joint families.'),
-      P('P601', 'Spinex 750 W Mixer Grinder (3 Jars)', 'mixer', 'Spinex', 3299, 4999, 30, 4.3, '2 years', 10,
-        { Power: '750 W', Jars: '3 stainless steel', Speed: '3 + pulse' }, 'Heavy-duty motor for chutneys and masala.', true),
-      P('P602', 'Spinex 1000 W Juicer Mixer Grinder', 'mixer', 'Spinex', 4999, 6999, 0, 4.2, '2 years', 10,
-        { Power: '1000 W', Jars: '4 incl. juicer' }, 'Juicer jar with pulp filter.'),
-      P('P701', 'Nexa Book 14 – Core i5, 16 GB, 512 GB SSD', 'laptop', 'Nexa', 58990, 72990, 6, 4.5, '1 year onsite', 7,
-        { Processor: 'Intel Core i5 (13th gen)', RAM: '16 GB', Storage: '512 GB SSD', Display: '14" FHD IPS', Weight: '1.4 kg' },
-        'Thin and light laptop for work and study. Backlit keyboard.', true),
-      P('P702', 'Nexa Book 15 – Ryzen 5, 8 GB, 512 GB SSD', 'laptop', 'Nexa', 42990, 52990, 10, 4.3, '1 year', 7,
-        { Processor: 'AMD Ryzen 5', RAM: '8 GB', Storage: '512 GB SSD', Display: '15.6" FHD' }, 'Reliable everyday laptop.'),
-      P('P801', 'Pixa 5G (8 GB + 128 GB)', 'mobile', 'Pixa', 17999, 21999, 25, 4.3, '1 year', 7,
-        { Display: '6.6" AMOLED 120 Hz', Camera: '50 MP + 8 MP', Battery: '5000 mAh', Charging: '33 W fast' },
-        'Smooth 5G phone with all-day battery.', true),
-      P('P802', 'Pixa Lite 4G (4 GB + 64 GB)', 'mobile', 'Pixa', 8999, 10999, 15, 4.0, '1 year', 7,
-        { Display: '6.5" HD+', Battery: '5000 mAh' }, 'Simple, dependable smartphone.'),
-      P('P901', 'SoundPod Wireless Earbuds', 'accessories', 'SoundPod', 1799, 3499, 40, 4.1, '6 months', 7,
-        { Playback: '30 hours', Bluetooth: '5.3', ANC: 'Yes' }, 'Noise-cancelling earbuds with fast charge.'),
-      P('P902', 'VoltGuard 5-Socket Surge Protector', 'accessories', 'VoltGuard', 899, 1299, 50, 4.4, '1 year', 7,
-        { Sockets: '5', Cable: '2 m', Protection: 'Surge + spike' }, 'Protect your TV and laptop from voltage spikes.')
+      P('P401', 'HeatWave 2000 W Induction Stove', 'induction', 'HeatWave', 2499, 3990, 20, 4.3, '1 year', 10,
+        { Power: '2000 W', Controls: 'Touch panel', Presets: '8 Indian menus', Safety: 'Auto shut-off' }, 'Fast, flameless cooking with preset Indian menus.', true),
+      P('P402', 'HeatWave 1600 W Push-Button Induction', 'induction', 'HeatWave', 1799, 2790, 12, 4.0, '1 year', 10,
+        { Power: '1600 W', Controls: 'Push buttons' }, 'Simple, sturdy induction for small kitchens.'),
+      P('P501', 'FlameKing 3 Burner Glass Top Gas Stove', 'gasstove', 'FlameKing', 5490, 7990, 9, 4.4, '2 years', 10,
+        { Burners: '3 brass', Top: 'Toughened glass', Ignition: 'Manual' }, 'Brass burners for even flame and long life.', true),
+      P('P502', 'FlameKing 2 Burner Steel Gas Stove', 'gasstove', 'FlameKing', 2790, 3790, 16, 4.1, '2 years', 10,
+        { Burners: '2', Body: 'Stainless steel' }, 'Rust-free steel body, easy to clean.'),
+      P('P601', 'SafeCook 5 L Aluminium Pressure Cooker', 'cooker', 'SafeCook', 1499, 2099, 30, 4.3, '5 years', 10,
+        { Capacity: '5 L', Body: 'Aluminium', Lid: 'Inner lid', Safety: 'Safety valve + gasket release' }, 'Reliable everyday cooker with safety valve.', true),
+      P('P602', 'SafeCook 3 L Stainless Steel Pressure Cooker', 'cooker', 'SafeCook', 1899, 2599, 0, 4.2, '5 years', 10,
+        { Capacity: '3 L', Body: 'Stainless steel', Base: 'Induction compatible' }, 'Works on gas and induction stoves.')
     ];
 
     const h = (status, at, note, by) => ({ status, at, note: note || '', by: by || 'System' });
     const repairs = [
       {
-        id: 'FK-RJ-2001', customerId: 'U6', category: 'washing', brand: 'AquaWave', model: 'AW-7FL',
-        problem: 'Drum is not spinning during the wash cycle and makes a loud grinding noise.',
+        id: 'FK-RJ-2001', customerId: 'U6', category: 'grinder', brand: 'Annapoorna', model: '2 L Table Top',
+        problem: 'Drum is not rotating properly and the motor makes a loud noise.',
         issues: ['Strange noise'], photos: [], mode: 'pickup',
         address: '12, 3rd Cross Street, Anna Nagar', pincode: '600040', phone: '9876543210',
         date: new Date(now - 3 * D).toISOString().slice(0, 10), slot: '9 AM – 12 PM',
         status: 'Waiting for Approval', pickupPartnerId: 'U4', technicianId: 'U2', deliveryPartnerId: null,
-        condition: 'Minor scratches on top panel. Power cord and hoses intact.',
-        estimate: { fault: 'Worn drum bearing and loose drive belt', parts: [{ name: 'Drum bearing kit', cost: 850 }, { name: 'Drive belt', cost: 350 }], labour: 600, days: 2, notes: 'Machine will be fully tested with a full wash cycle.', at: now - 5 * H },
+        condition: 'Minor scratches on body. Power cord and stones intact.',
+        estimate: { fault: 'Worn drum bearing and loose drive belt', parts: [{ name: 'Drum bearing kit', cost: 850 }, { name: 'Drive belt', cost: 350 }], labour: 600, days: 2, notes: 'Grinder will be tested with a full batter cycle.', at: now - 5 * H },
         rejected: false, payment: null, work: null, qc: null, otp: null,
         history: [
           h('Booking Confirmed', now - 3 * D, 'Booked online', 'Meena R'),
@@ -146,18 +122,18 @@
         createdAt: now - 3 * D, updatedAt: now - 5 * H
       },
       {
-        id: 'FK-RJ-2002', customerId: 'U6', category: 'laptop', brand: 'Nexa', model: 'Nexa Book 14',
-        problem: 'Laptop battery drains within 30 minutes and charger gets hot.',
-        issues: ['Battery / charging'], photos: [], mode: 'pickup', dataConsent: true,
+        id: 'FK-RJ-2002', customerId: 'U6', category: 'induction', brand: 'HeatWave', model: '2000 W',
+        problem: 'Induction stove shows error and switches off after 2 minutes of cooking.',
+        issues: ['Overheating'], photos: [], mode: 'pickup',
         address: '12, 3rd Cross Street, Anna Nagar', pincode: '600040', phone: '9876543210',
         date: new Date(now - 12 * D).toISOString().slice(0, 10), slot: '3 PM – 6 PM',
         status: 'Delivered', pickupPartnerId: 'U5', technicianId: 'U3', deliveryPartnerId: 'U5',
-        condition: 'Good condition. Charger included.',
-        estimate: { fault: 'Battery health 41%, swollen cell', parts: [{ name: 'Original battery 56 Wh', cost: 3400 }], labour: 500, days: 1, notes: '', at: now - 10 * D },
+        condition: 'Good condition. Glass top has no cracks.',
+        estimate: { fault: 'Cooling fan not working, temperature sensor faulty', parts: [{ name: 'Cooling fan', cost: 350 }, { name: 'Temperature sensor', cost: 250 }], labour: 300, days: 1, notes: '', at: now - 10 * D },
         rejected: false,
-        payment: { mode: 'UPI', status: 'Paid', amount: 3999, ref: 'PAY-5001', at: now - 10 * D },
-        work: { notes: 'Replaced battery, updated BIOS, calibrated battery.', parts: ['Original battery 56 Wh'], at: now - 9 * D },
-        qc: { checks: ['Powers on', 'Core function tested', 'No overheating', 'Cleaned & packed'], notes: 'Battery backup 5h+', at: now - 9 * D },
+        payment: { mode: 'UPI', status: 'Paid', amount: 999, ref: 'PAY-5001', at: now - 10 * D },
+        work: { notes: 'Replaced cooling fan and temperature sensor, cleaned board.', parts: ['Cooling fan', 'Temperature sensor'], at: now - 9 * D },
+        qc: { checks: ['Powers on', 'Core function tested', 'No overheating', 'Cleaned & packed'], notes: 'Ran 30 min continuous cooking test', at: now - 9 * D },
         otp: '4321',
         history: [
           h('Booking Confirmed', now - 12 * D, '', 'Meena R'),
@@ -165,7 +141,7 @@
           h('Picked Up', now - 11 * D, '', 'Karthik V'),
           h('Received at Centre', now - 11 * D + 3 * H, '', 'Karthik V'),
           h('Under Inspection', now - 10 * D - 4 * H, '', 'Priya S'),
-          h('Estimate Sent', now - 10 * D - 2 * H, 'Estimate total ₹3,999', 'Priya S'),
+          h('Estimate Sent', now - 10 * D - 2 * H, 'Estimate total ₹999', 'Priya S'),
           h('Waiting for Approval', now - 10 * D - 2 * H, '', 'System'),
           h('Repair in Progress', now - 10 * D, 'Estimate approved, paid via UPI', 'Meena R'),
           h('Quality Testing', now - 9 * D - 3 * H, '', 'Priya S'),
@@ -187,18 +163,18 @@
         createdAt: now - 2 * H, updatedAt: now - 2 * H
       },
       {
-        id: 'FK-RJ-2004', customerId: 'U6', category: 'fridge', brand: 'FrostLine', model: 'FL-190',
-        problem: 'Not cooling properly, freezer has ice build-up.',
-        issues: ['Not cooling'], photos: [], mode: 'pickup',
+        id: 'FK-RJ-2004', customerId: 'U6', category: 'gasstove', brand: 'FlameKing', model: '3 Burner',
+        problem: 'Left burner gives low yellow flame and knob is stiff.',
+        issues: ['Low or uneven flame'], photos: [], mode: 'pickup',
         address: '12, 3rd Cross Street, Anna Nagar', pincode: '600040', phone: '9876543210',
         date: new Date(now - D).toISOString().slice(0, 10), slot: '9 AM – 12 PM',
         status: 'Received at Centre', pickupPartnerId: 'U4', technicianId: 'U2', deliveryPartnerId: null,
-        condition: 'Door gasket slightly torn. Body dent on left side (photo taken).',
+        condition: 'Small scratch on glass top (photo taken).',
         estimate: null, rejected: false, payment: null, work: null, qc: null, otp: null,
         history: [
           h('Booking Confirmed', now - D - 6 * H, '', 'Meena R'),
           h('Pickup Assigned', now - D - 5 * H, 'Partner: Arun M', 'FixKart Admin'),
-          h('Picked Up', now - D, 'Dent on left side noted', 'Arun M'),
+          h('Picked Up', now - D, 'Scratch on glass top noted', 'Arun M'),
           h('Received at Centre', now - 20 * H, '', 'Arun M')
         ],
         createdAt: now - D - 6 * H, updatedAt: now - 20 * H
@@ -208,7 +184,7 @@
     const orders = [
       {
         id: 'FK-ORD-1001', customerId: 'U6',
-        items: [{ pid: 'P601', name: 'Spinex 750 W Mixer Grinder (3 Jars)', price: 3299, qty: 1 }],
+        items: [{ pid: 'P201', name: 'Spinex 750 W Mixer Grinder (3 Jars)', price: 3299, qty: 1 }],
         subtotal: 3299, delivery: 0, total: 3299,
         name: 'Meena R', phone: '9876543210', address: '12, 3rd Cross Street, Anna Nagar', pincode: '600040', city: 'Chennai',
         payment: { method: 'UPI', status: 'Paid', ref: 'PAY-5000' },
@@ -218,8 +194,8 @@
       },
       {
         id: 'FK-ORD-1002', customerId: 'U6',
-        items: [{ pid: 'P901', name: 'SoundPod Wireless Earbuds', price: 1799, qty: 1 }, { pid: 'P902', name: 'VoltGuard 5-Socket Surge Protector', price: 899, qty: 1 }],
-        subtotal: 2698, delivery: 0, total: 2698,
+        items: [{ pid: 'P601', name: 'SafeCook 5 L Aluminium Pressure Cooker', price: 1499, qty: 1 }, { pid: 'P402', name: 'HeatWave 1600 W Push-Button Induction', price: 1799, qty: 1 }],
+        subtotal: 3298, delivery: 0, total: 3298,
         name: 'Meena R', phone: '9876543210', address: '12, 3rd Cross Street, Anna Nagar', pincode: '600040', city: 'Chennai',
         payment: { method: 'COD', status: 'Pending', ref: '' },
         status: 'Shipped',
@@ -229,18 +205,18 @@
     ];
     const payments = [
       { id: 'PAY-5000', type: 'order', refId: 'FK-ORD-1001', amount: 3299, method: 'UPI', status: 'Paid', at: now - 20 * D },
-      { id: 'PAY-5001', type: 'repair', refId: 'FK-RJ-2002', amount: 3999, method: 'UPI', status: 'Paid', at: now - 10 * D }
+      { id: 'PAY-5001', type: 'repair', refId: 'FK-RJ-2002', amount: 999, method: 'UPI', status: 'Paid', at: now - 10 * D }
     ];
     const tickets = [
-      { id: 'FK-TKT-301', customerId: 'U6', subject: 'When will my earbuds arrive?', refId: 'FK-ORD-1002', message: 'Order shows shipped. Expected date?', status: 'Open', reply: '', createdAt: now - 5 * H }
+      { id: 'FK-TKT-301', customerId: 'U6', subject: 'When will my pressure cooker arrive?', refId: 'FK-ORD-1002', message: 'Order shows shipped. Expected date?', status: 'Open', reply: '', createdAt: now - 5 * H }
     ];
     const notifications = [
       { id: 'N1', userId: 'U6', text: 'Estimate ready for FK-RJ-2001 – please approve', link: 'track.html?id=FK-RJ-2001', at: now - 5 * H, read: false },
-      { id: 'N2', userId: 'U1', text: 'New repair booking FK-RJ-2003 (Mixer Grinders)', link: 'admin.html#repairs', at: now - 2 * H, read: false },
+      { id: 'N2', userId: 'U1', text: 'New repair booking FK-RJ-2003 (Mixer)', link: 'admin.html#repairs', at: now - 2 * H, read: false },
       { id: 'N3', userId: 'U2', text: 'FK-RJ-2004 reached the centre – ready for inspection', link: 'technician.html', at: now - 20 * H, read: false }
     ];
     return {
-      version: 1, users, products, orders, repairs, payments, tickets, notifications,
+      version: 2, users, products, orders, repairs, payments, tickets, notifications,
       counters: { order: 1002, repair: 2004, ticket: 301, user: 10, product: 1000, payment: 5001, note: 10 }
     };
   }
@@ -250,7 +226,7 @@
   FK.db = function () {
     if (cache) return cache;
     try { cache = JSON.parse(localStorage.getItem(DB_KEY)); } catch (e) { cache = null; }
-    if (!cache || cache.version !== 1) { cache = seed(); FK.save(); }
+    if (!cache || cache.version !== 2) { cache = seed(); localStorage.removeItem(CART_KEY); FK.save(); }
     return cache;
   };
   FK.save = function () {

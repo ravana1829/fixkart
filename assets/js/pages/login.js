@@ -17,7 +17,7 @@
       <a class="logo" href="index.html"><span class="logo-mark" style="background:#fff;color:var(--brand)">FK</span><span><b style="color:#fff">FixKart</b><small style="color:#c7d2fe">BUY • REPAIR • RELY</small></span></a>
       <h1 style="margin-top:40px;font-size:2.4rem">Welcome back 👋</h1>
       <p style="opacity:.85;font-size:1.05rem">One login for customers, admins, technicians and delivery partners.</p>
-      <ul><li>🛒 Shop electronics with warranty</li><li>🛠️ Book doorstep repairs & approve estimates</li><li>📍 Track every step live</li><li>🔐 OTP-secured handover</li></ul>
+      <ul><li>🛒 Buy kitchen appliances with warranty</li><li>🛠️ Book doorstep repairs & approve estimates</li><li>📍 Track every step live</li><li>🔐 OTP-secured handover</li></ul>
     </div>
     <div class="auth-form"><div class="card card-pad">
       <div class="tabs"><button class="tab active" data-t="login">Login</button><button class="tab" data-t="register">Create account</button></div>

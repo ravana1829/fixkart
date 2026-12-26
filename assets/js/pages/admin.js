@@ -210,7 +210,7 @@
   }
   function productForm(p) {
     const isNew = !p;
-    p = p || { name: '', cat: 'tv', brand: '', price: '', mrp: '', stock: 10, rating: 4.2, warranty: '1 year', returnDays: 7, specs: {}, desc: '', featured: false };
+    p = p || { name: '', cat: FK.CATEGORIES[0].id, brand: '', price: '', mrp: '', stock: 10, rating: 4.2, warranty: '1 year', returnDays: 7, specs: {}, desc: '', featured: false };
     const m = FK.modal(isNew ? 'Add product' : 'Edit product', `<form id="pF" class="form-grid">
       <div class="field full"><label>Product name</label><input name="name" required value="${FK.esc(p.name)}"></div>
       <div class="field"><label>Category</label><select name="cat">${FK.CATEGORIES.map(c => `<option value="${c.id}" ${c.id === p.cat ? 'selected' : ''}>${c.icon} ${c.name}</option>`).join('')}</select></div>
@@ -221,7 +221,7 @@
       <div class="field"><label>Rating (1–5)</label><input name="rating" type="number" min="1" max="5" step="0.1" value="${p.rating}"></div>
       <div class="field"><label>Warranty</label><input name="warranty" value="${FK.esc(p.warranty)}"></div>
       <div class="field"><label>Return window (days)</label><input name="returnDays" type="number" min="0" value="${p.returnDays}"></div>
-      <div class="field full"><label>Specifications</label><textarea name="specs" placeholder="One per line, e.g.  Capacity: 7 kg">${Object.entries(p.specs || {}).map(([k, v]) => k + ': ' + v).join('\n')}</textarea></div>
+      <div class="field full"><label>Specifications</label><textarea name="specs" placeholder="One per line, e.g.  Power: 750 W">${Object.entries(p.specs || {}).map(([k, v]) => k + ': ' + v).join('\n')}</textarea></div>
       <div class="field full"><label>Description</label><textarea name="desc" style="min-height:70px">${FK.esc(p.desc)}</textarea></div>
       <label class="check full"><input type="checkbox" name="featured" ${p.featured ? 'checked' : ''}> Show on home page (featured)</label>
       <p class="err full" id="pErr"></p></form>`,
@@ -263,7 +263,7 @@
         <div class="field"><label>Email (login)</label><input name="email" type="email" required></div>
         <div class="field"><label>Phone</label><input name="phone" maxlength="10"></div>
         <div class="field"><label>Role</label><select name="role"><option value="technician">Technician</option><option value="delivery">Delivery partner</option><option value="admin">Admin</option></select></div>
-        <div class="field"><label>Skill / note</label><input name="skill" placeholder="e.g. AC & Refrigerators"></div>
+        <div class="field"><label>Skill / note</label><input name="skill" placeholder="e.g. Mixer & Wet Grinder"></div>
         <div class="field"><label>Temporary password</label><input name="password" value="welcome123"></div><p class="err" id="sErr"></p></form>`,
         { foot: '<button class="btn" data-s>Add</button>' });
       m.el.querySelector('[data-s]').onclick = () => {

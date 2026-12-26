@@ -27,7 +27,7 @@
     </div></div>
     <header class="nav"><div class="container nav-in">
       <a class="logo" href="index.html"><span class="logo-mark">FK</span><span><b>Fix<span>Kart</span></b><small>BUY • REPAIR • RELY</small></span></a>
-      <form class="nav-search" action="shop.html"><input name="q" placeholder="Search TVs, laptops, mixers…" aria-label="Search products"></form>
+      <form class="nav-search" action="shop.html"><input name="q" placeholder="Search mixer, grinder, stove, cooker…" aria-label="Search products"></form>
       <nav class="nav-links" id="navLinks">
         ${link('index.html', 'home', 'Home')}
         ${link('shop.html', 'shop', 'Shop')}
@@ -65,8 +65,8 @@
     el.innerHTML = `<footer class="footer"><div class="container">
       <div class="cols">
         <div><a class="logo" href="index.html"><span class="logo-mark">FK</span><span><b>Fix<span style="color:var(--accent)">Kart</span></b><small>BUY • REPAIR • RELY</small></span></a>
-          <p class="mt">Electronics shopping and doorstep repair in one place.<br><span class="ta">புதிய பொருள் வாங்கலாம், பழையதை repair செய்யலாம்.</span></p></div>
-        <div><h4>Shop</h4>${FK.CATEGORIES.slice(0, 5).map(c => `<a href="shop.html?cat=${c.id}">${c.name}</a>`).join('')}</div>
+          <p class="mt">Kitchen appliance repair service: mixer, grinder, induction, gas stove & pressure cooker.<br><span class="ta">உங்கள் சமையலறை உபகரணங்களை நாங்கள் repair செய்கிறோம்.</span></p></div>
+        <div><h4>Shop</h4>${FK.CATEGORIES.map(c => `<a href="shop.html?cat=${c.id}">${c.name}</a>`).join('')}</div>
         <div><h4>Repair</h4><a href="repair.html">Book a repair</a><a href="track.html">Track repair / order</a><a href="index.html#how">How it works</a><a href="index.html#policies">Policies</a></div>
         <div><h4>Team login</h4><a href="login.html?as=admin">Admin panel</a><a href="login.html?as=technician">Technician panel</a><a href="login.html?as=delivery">Delivery partner</a></div>
       </div>

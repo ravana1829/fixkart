@@ -1,7 +1,7 @@
 # FixKart – Buy • Repair • Rely
 
-Electronics shopping + doorstep repair website (front-end demo).
-Electronics வாங்குவதும், பழுதானதை repair செய்வதும் ஒரே website-ல்.
+Kitchen appliance repair service website (front-end demo).
+Mixer, Mixer Grinder, Wet Grinder, Electric Induction Stove, Gas Stove, Pressure Cooker – repair & sales.
 
 ## How to run (VS Code + Live Server)
 
